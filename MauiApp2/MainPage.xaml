@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            x:Name="MainLayout"
+            Padding="30,20"
+            Spacing="20"
+            BackgroundColor="#546e7a">
+
+            <!-- TÍTULO CENTRADO -->
+            <Label
+                Text="Marcador de 2 equipos"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="32"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                TextColor="{DynamicResource PrimaryTextColor}" />
+
+            <!-- PICKER -->
+            <Picker
+                x:Name="Deporte"
+                Title="Seleccione un deporte"
+                HorizontalOptions="Center"
+                SelectedIndexChanged="OnDeporteSeleccionado">
+                <Picker.Items>
+                    <x:String>Futbol</x:String>
+                    <x:String>Baloncesto</x:String>
+                    <x:String>Tenis</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- BOTÓN REINICIAR -->
+            <Button
+                x:Name="btnReiniciar"
+                Text="Reiniciar Marcador"
+                BackgroundColor="Red"
+                HorizontalOptions="Center"
+                TextColor="{DynamicResource PrimaryTextColor}"
+                Clicked="OnReiniciarClicked"/>
+
+            <!-- NOMBRES LOCAL/VSITANTE EN ESQUINAS -->
+            <Grid ColumnDefinitions="*, *" Padding="0">
+                <Entry
+                    x:Name="eLocal"
+                    Placeholder="Local"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Start"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    BackgroundColor="Transparent" />
+
+                <Entry
+                    x:Name="eVisitante"
+                    Placeholder="Visitante"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    HorizontalOptions="End"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Grid.Column="1"/>
+            </Grid>
+
+            <!-- MARCADORES -->
+            <Grid ColumnDefinitions="*, *" Padding="0">
+                <Label
+                    x:Name="lblVal1"
+                    Text="0"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Start"
+                    TextColor="{DynamicResource PrimaryTextColor}" />
+
+                <Label
+                    x:Name="lblVal2"
+                    Text="0"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalOptions="End"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Grid.Column="1" />
+            </Grid>
+
+            <!-- SETS (VOLLEYBOL) -->
+            <Grid ColumnDefinitions="*, *" Padding="0">
+                <Label
+                    x:Name="lblSet1"
+                    Text=""
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Start"
+                    TextColor="{DynamicResource PrimaryTextColor}" />
+
+                <Label
+                    x:Name="lblSet2"
+                    Text=""
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    HorizontalOptions="End"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Grid.Column="1" />
+            </Grid>
+
+            <!-- MARCADOR DE LOS SETS (VOLLEYBOL) -->
+            <Grid ColumnDefinitions="*, *" Padding="0">
+                <Label
+                    x:Name="Lset"
+                    Text=""
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Start"
+                    TextColor="{DynamicResource PrimaryTextColor}" />
+
+                <Label
+                    x:Name="Vset"
+                    Text=""
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    HorizontalOptions="End"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Grid.Column="1" />
+            </Grid>
+
+            <!-- BOTONES -->
+            <Grid ColumnDefinitions="*, *" Padding="0">
+                <Button
+                    x:Name="btnAumentar1"
+                    Text="+"
+                    BackgroundColor="Purple"
+                    WidthRequest="50"
+                    CornerRadius="25"
+                    Grid.Column="0"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Clicked="OnAumentarVal1Clicked"/>
+
+                <Button
+                    x:Name="btnAumentar2"
+                    Text="+"
+                    BackgroundColor="Purple"
+                    WidthRequest="50"
+                    CornerRadius="25"
+                    Grid.Column="1"
+                    HorizontalOptions="End"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Clicked="OnAumentarVal2Clicked"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*, *" Padding="0">
+                <Button
+                    x:Name="btnReducir1"
+                    Text="-"
+                    BackgroundColor="Purple"
+                    WidthRequest="50"
+                    CornerRadius="25"
+                    Grid.Column="0"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Clicked="OnReducirVal1Clicked"/>
+
+                <Button
+                    x:Name="btnReducir2"
+                    Text="-"
+                    BackgroundColor="Purple"
+                    WidthRequest="50"
+                    CornerRadius="25"
+                    Grid.Column="1"
+                    HorizontalOptions="End"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Clicked="OnReducirVal2Clicked"/>
+            </Grid>
+
+            <!-- BOTÓN GANADOR CENTRADO -->
+            <Button
+                x:Name="btnGanador"
+                Text="Ganador"
+                BackgroundColor="GreenYellow"
+                HorizontalOptions="Center"
+                WidthRequest="200"
+                TextColor="{DynamicResource PrimaryTextColor}"
+                Clicked="OnGanadorClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
